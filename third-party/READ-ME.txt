@@ -1,0 +1,27 @@
+Third-party software in the Eye-Gaze Controlled Web Interface
+
+WebGazer.js 3.5.3 is copyright 2016-2026 Brown WebGazer Team. The npm
+package declares GPL-3.0-or-later. The original header and upstream
+licence notice are preserved in app/vendor/webgazer-3.5.3 together with
+GPL-3.0.txt. MediaPipe Face Mesh 0.4.1633559619 is distributed under
+Apache-2.0. Its model files, metadata, and the Apache licence text are
+in that same vendor directory.
+
+The webgazer-3.5.3 folder here contains the original WebGazer JS source
+modules and workers, package metadata, build configuration and lockfile.
+The src/mediapipe folder used by its build is supplied once, as
+app/vendor/webgazer-3.5.3/mediapipe. To reconstruct the upstream source
+layout, copy that mediapipe folder into webgazer-3.5.3/src. The original
+browser source map includes the module sources compiled into webgazer.js.
+None of these build tools is needed to run the progress build.
+
+Published release
+https://registry.npmjs.org/webgazer/-/webgazer-3.5.3.tgz
+Matching source revision
+https://github.com/brownhci/WebGazer/tree/b12701dd7b6d7b00d4b8dbebf87fdec840c24999
+
+The notices folder lists the modules in the published browser source map
+and the webpack runtime. It includes original package notices and the
+TensorFlow Layers MIT and Apache terms. Additional original attributions
+are preserved in the source map and app/vendor/webgazer-3.5.3, including
+DEPENDENCY-NOTICES.txt, LICENSE.md, Apache-2.0.txt and GPL-3.0.txt.

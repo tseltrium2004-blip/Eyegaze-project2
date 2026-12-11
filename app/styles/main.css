@@ -1,0 +1,498 @@
+/* Shared colours and typography. Interaction colours have separate roles so a
+   camera state, keyboard focus and a gaze hold can be read independently. */
+:root {
+  color-scheme: light;
+  --page: #f4f6f9;
+  --paper: #fff;
+  --ink: #172638;
+  --muted: #4c5d72;
+  --primary: #2457a7;
+  --line: #738297;
+  --divider: #c6d0dd;
+  --marker: #a24014;
+  --focus: #7137ad;
+  --field: #eff4fa;
+  --grid-dot: #c4d1e2;
+  --corner: #7189a7;
+  --tile: #edf3fc;
+  --tile-alt: #f6f8fb;
+  --tile-line: #71849f;
+  --panel: #fff;
+  --disc: #e3ecf8;
+  --ring: #47648c;
+  --hit: #bad2f6;
+  --point: #fff;
+  --point-ring: #d6e4fa;
+  --active-ink: #fff;
+  --off-dot: #667488;
+  --on-dot: #22734d;
+  --disabled-ink: #546173;
+  --disabled-fill: #edf0f4;
+  --rest-line: #70839a;
+  --rest-dot: #566c88;
+  --edge: #85500a;
+  --gutter: clamp(16px, 4vw, 64px);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--page);
+}
+/* All teaching screens and controls inherit rem units from the selected text size. */
+:root[data-text-size="large"] { font-size: 125%; }
+:root[data-text-size="extra-large"] { font-size: 150%; }
+:root[data-contrast="on"] {
+  color-scheme: dark;
+  --page: #080c12;
+  --paper: #101722;
+  --ink: #fff;
+  --muted: #e1e9f3;
+  --primary: #a5ceff;
+  --line: #d2deee;
+  --divider: #aebed3;
+  --marker: #ff87bd;
+  --focus: #ffe15b;
+  --field: #0c131d;
+  --grid-dot: #354253;
+  --corner: #b9cbe1;
+  --tile: #19273a;
+  --tile-alt: #172230;
+  --tile-line: #e7eef7;
+  --panel: #101722;
+  --disc: #172638;
+  --ring: #d8e9ff;
+  --hit: #324f74;
+  --point: #101722;
+  --point-ring: #375475;
+  --active-ink: #071423;
+  --off-dot: #c3cbd5;
+  --on-dot: #75e2ac;
+  --disabled-ink: #d0d7e0;
+  --disabled-fill: #242b34;
+  --rest-line: #eef4ff;
+  --rest-dot: #e2edff;
+  --edge: #ffdc86;
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; }
+#page-content { display: flow-root; }
+body.with-gaze-scroll { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.with-gaze-scroll #page-content { overflow: auto; overflow-anchor: none; }
+#gaze-scroll {
+  display: flex; justify-content: space-between; gap: 64px; padding: 5px var(--gutter);
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+#gaze-scroll button {
+  min-width: 0; min-height: 48px; padding: .35em .7em; font-weight: bold; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--paper);
+}
+#gaze-scroll button:disabled { color: var(--disabled-ink); background: var(--disabled-fill); border-style: dashed; }
+[hidden] { display: none !important; }
+svg {
+  width: 1.2em; height: 1.2em; flex-shrink: 0;
+  fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+/* Keyboard focus stays visible on controls and on the moving calibration point. */
+:is(button, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:disabled { cursor: default; }
+.masthead, .identity, .local, .field-bar, h2, .controls, .controls button, .legend, .status p {
+  display: flex;
+  align-items: center;
+}
+/* The masthead and both review screens share one left edge. The camera guide
+   and recording toolbar occupy their own row above the scrollable page. */
+.masthead {
+  position: relative; flex-wrap: wrap; min-height: 56px;
+  border-bottom: 1px solid var(--divider); padding: 8px var(--gutter);
+  background: var(--paper); justify-content: space-between; gap: 12px;
+}
+.masthead-content { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.identity { gap: 11px; min-width: 0; }
+.identity strong { font-size: 1.125rem; font-weight: 650; letter-spacing: -.025em; }
+.eye { width: 36px; height: 34px; padding: 6px; border-radius: 8px; color: var(--active-ink); background: var(--primary); }
+.local { gap: 7px; color: var(--muted); font-size: .9375rem; }
+main { width: min(calc(100% - 2 * var(--gutter)), 1520px); margin: 20px auto 16px; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -.035em; font-weight: 680; }
+.instruction { color: var(--muted); font-size: 1.0625rem; line-height: 1.4; margin: 4px 0 15px; }
+body:not(.camera-live) .setup-camera-on, .camera-live .setup-camera-off { display: none; }
+
+/* Camera setup. Keep the field above the ordinary controls and the live message
+   below them. Changing instructions can wrap without displacing a fixation. */
+.instrument, .surface {
+  border: 1px solid var(--divider); border-radius: 12px; background: var(--paper);
+  box-shadow: 0 2px 5px rgb(23 38 56 / 5%);
+}
+.field-bar { flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 8px 18px; min-height: 44px; }
+h2 { margin: 0; gap: 10px; font-size: 1.0625rem; font-weight: 650; }
+.field-bar h2 svg { color: var(--primary); }
+#camera-state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9375rem; font-weight: 600; }
+#camera-state::before { content: ""; width: 9px; height: 9px; background: var(--off-dot); border-radius: 50%; }
+#camera-state.on { color: var(--on-dot); }
+#camera-state.on::before { background: var(--on-dot); }
+#field {
+  position: relative;
+  min-height: clamp(245px, 47vh, 510px);
+  border-block: 1px solid var(--divider);
+  background-color: var(--field);
+  background-image: radial-gradient(var(--grid-dot) .9px, transparent .9px);
+  background-position: center;
+  background-size: 28px 28px;
+}
+.corners { position: absolute; inset: 18px; pointer-events: none; color: var(--corner); }
+.corners::before, .corners::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(currentColor, currentColor) left top, linear-gradient(currentColor, currentColor) right top,
+              linear-gradient(currentColor, currentColor) left bottom, linear-gradient(currentColor, currentColor) right bottom;
+  background-size: 18px 2px; background-repeat: no-repeat;
+}
+.corners::after { background-size: 2px 18px; }
+/* Target centers stay at fixed horizontal fractions. A hit changes only paint, so
+   the circle used for hit testing keeps the same size and position. */
+.target { position: absolute; top: 51%; transform: translate(-50%, -50%); text-align: center; font-size: 1.125rem; font-weight: 650; }
+.left { left: 25%; }
+.right { left: 75%; }
+.disc {
+  position: relative; display: grid; place-items: center;
+  width: clamp(96px, min(17vw, 27vh), 270px); aspect-ratio: 1; margin-bottom: 12px;
+  background: var(--disc); border: 2px solid var(--ring); border-radius: 50%;
+}
+/* The cue and the ring share a disc. Size the ring from the disc itself so
+   adding a cue cannot create a grid row that squashes or displaces the ring. */
+.disc::before {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 50%; aspect-ratio: 1; border: 2px solid var(--ring); border-radius: 50%;
+}
+.disc::after, #point::before {
+  content: ""; position: absolute; width: 15%; height: 15%;
+  background: linear-gradient(var(--ink), var(--ink)) center / 2px 100% no-repeat,
+              linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
+}
+.target.hit .disc { background: var(--hit); box-shadow: inset 0 0 0 5px var(--primary); }
+/* Translate by half the button size so each percentage identifies its center. */
+#point {
+  position: absolute; transform: translate(-50%, -50%); width: 48px; height: 48px;
+  display: grid; place-items: center; padding: 0; border: 2px solid var(--primary);
+  border-radius: 50%; background: var(--point); box-shadow: inset 0 0 0 7px var(--point-ring); z-index: 1;
+}
+#point::before { width: 15px; height: 15px; }
+#point.collecting { background: var(--hit); }
+.point-label { position: absolute; top: calc(100% + 5px); white-space: nowrap; font-size: 0.9375rem; font-weight: bold; background: var(--field); }
+.controls { flex-wrap: wrap; gap: 8px; padding: 9px 16px; }
+.controls button {
+  gap: 7px; justify-content: center; min-height: 44px; padding: 7px 13px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--paper);
+  font-size: 1rem; font-weight: 600; line-height: 1.25;
+}
+.controls button:enabled:hover { box-shadow: inset 0 0 0 1px currentColor; }
+#start:enabled, #calibrate:enabled { border-color: var(--primary); color: var(--active-ink); background: var(--primary); }
+.controls button:disabled { color: var(--disabled-ink); background: var(--disabled-fill); border-style: dashed; }
+.controls [data-action="logout"] { color: var(--muted); }
+.legend { margin-left: auto; gap: 8px; color: var(--muted); font-size: .9375rem; }
+.legend i, #marker { width: 18px; height: 18px; border: 3px solid var(--marker); border-radius: 50%; background: var(--paper); }
+/* The fixed ring is centred on a viewport coordinate. Pointer events pass through it to the button below. */
+#marker { position: fixed; z-index: 2; pointer-events: none; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px white; }
+.status { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; margin-top: 12px; }
+.status strong { font-size: 1rem; line-height: 1.4; }
+.status p { min-width: 0; align-items: flex-start; gap: 7px; margin: 0; color: var(--muted); font-size: 1rem; }
+.status svg { margin-top: .13em; }
+
+/* Give calibration the space saved by the shorter headings. On short windows
+   the field retains room for Open Home and rest; the surrounding page scrolls. */
+@media (min-width: 741px) and (max-height: 760px) {
+  main { margin-block: 14px; }
+  #field { min-height: clamp(245px, calc(100dvh - 342px), 390px); }
+  .disc { width: clamp(90px, min(17vw, 23vh), 175px); margin-bottom: 6px; }
+}
+@media (max-width: 740px) {
+  .controls { gap: 8px; padding: 12px; }
+  .controls button { padding-inline: 10px; }
+}
+@media (max-width: 470px) {
+  .identity { gap: 7px; }
+  .field-bar { padding-inline: 12px; }
+  .controls button { flex: 1 1 42%; }
+  .legend { margin-inline: 0; }
+}
+/* Keep decoded frames available to Chrome's video-frame callback without showing a preview. */
+.capture-source { position: fixed; bottom: 0; right: 0; width: 1px; height: 1px; opacity: .01; pointer-events: none; }
+
+/* Journey screens reuse the setup instrument's border, paper and alignment. */
+.field-wrap { position: relative; }
+#setup-next {
+  position: relative; width: min(27%, 320px); margin: 10px auto; align-self: center;
+  display: grid; justify-items: center; gap: 32px;
+}
+#setup-next .tile { min-height: max(136px, 8.5rem); font-size: 1.25rem; }
+@media (min-width: 741px) {
+  .field-wrap { display: grid; }
+  #field, #setup-next { grid-area: 1 / 1; }
+  /* Reserve the tile's full height before calibration. Revealing it must not move
+     the crosses after their viewport coordinates have been used for training. */
+  #setup-next[hidden] { display: grid !important; visibility: hidden; }
+}
+.primary {
+  min-height: 44px; padding: .65em 1.4em; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--paper); font-weight: bold;
+}
+.primary { background: var(--primary); color: var(--active-ink); font-size: 1.2rem; min-height: 54px; }
+.surface-bar {
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  padding: 10px 18px; border-bottom: 1px solid var(--divider); color: var(--muted); font-size: 1rem;
+}
+.input-mode { display: inline-flex; align-items: center; gap: 10px; }
+/* Reserve the longest camera status so a blink cannot wrap the header and move the buttons underneath it. */
+.mode-label { display: inline-grid; }
+.mode-label::before, #input-mode { grid-area: 1 / 1; }
+.mode-label::before { content: 'Camera on · Tracking recovering' / ''; visibility: hidden; }
+.dwell-readout strong { margin-left: .35em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.choice-grid {
+  display: grid; grid-template-columns: minmax(0, 420px) minmax(158px, 230px) minmax(0, 420px);
+  align-items: center; justify-content: center; padding: 24px clamp(12px, 2.7vw, 44px);
+  background: var(--panel); border-radius: 0 0 12px 12px;
+}
+.tile {
+  position: relative; display: grid; align-content: end; justify-items: center;
+  width: 100%; min-height: max(200px, 9rem); padding: 0.5em 0.5em 0.7em;
+  border: 1px solid var(--tile-line); border-radius: 8px; background: var(--tile);
+  font-weight: 650; font-size: 1.5rem; line-height: 1.2;
+}
+.tile[data-action="help"], .tile[data-action="longer"] { background: var(--tile-alt); }
+.destination-icon {
+  position: absolute; top: 16px; left: 16px; width: 32px; height: 32px; padding: 5px;
+  border: 1px solid var(--divider); border-radius: 8px; color: var(--primary); background: var(--paper);
+}
+#home-view .tile { padding-bottom: 1.15rem; }
+.fixation {
+  position: absolute; width: 30px; height: 30px; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat,
+              linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
+}
+.rest {
+  display: grid; justify-items: center; justify-self: center; align-content: center; gap: 8px;
+  width: min(146px, calc(100% - 56px)); padding: 10px 5px; border: 1px dashed var(--rest-line); border-radius: 7px;
+  background: var(--paper); color: var(--muted); font-size: 1rem; font-weight: 600; line-height: 1.25; text-align: center;
+}
+.rest::before { content: ''; width: 8px; height: 8px; background: var(--rest-dot); border-radius: 50%; }
+/* Confirm a measured rest hit without changing the area's bounds or moving a nearby tile. */
+.rest.gaze-at-rest { border-style: solid; box-shadow: inset 0 0 0 2px var(--primary); }
+.rest.gaze-at-rest::before { outline: 2px solid var(--primary); outline-offset: 2px; }
+#setup-next .rest { width: auto; padding-inline: 9px; }
+
+/* Settings shares the dashboard's paper and line colours. Rows can grow when
+   a label wraps. The right column keeps a neutral spot away from every option. */
+#settings-view {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 20%);
+  gap: clamp(32px, 4vw, 64px); padding: 20px clamp(16px, 2.7vw, 44px);
+  background: var(--panel); border-radius: 0 0 12px 12px;
+}
+.setting-row {
+  display: grid; grid-template-columns: minmax(7rem, .85fr) minmax(0, 3fr);
+  align-items: center; gap: 18px; padding-block: 12px;
+}
+.setting-row + .setting-row { border-top: 1px solid var(--line); }
+.setting-row h2 { font-size: 1.3rem; line-height: 1.15; }
+.options { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+#settings-view button {
+  min-width: 0; min-height: max(68px, 3.7rem); padding: .65em .5em;
+  font-size: 1.2rem; line-height: 1.15; font-weight: bold; overflow-wrap: anywhere;
+  border: 1px solid var(--tile-line); border-radius: 7px; background: var(--paper);
+}
+#settings-view [aria-pressed] { display: flex; align-items: center; justify-content: center; gap: .45em; }
+#settings-view .dwell-step {
+  display: grid; align-content: end; justify-items: center;
+  min-height: max(84px, 4.7rem); padding: .25em .4em .35em;
+}
+.dwell-step .fixation { width: .8em; height: .8em; }
+/* Reserve the choice indicator on every button. Selection, dwell and focus
+   only repaint this rectangle, so looking at a control cannot move it. */
+#settings-view [aria-pressed]::before {
+  content: ''; flex: 0 0 .7em; height: .7em; border-radius: 50%;
+  border: 1px solid currentColor; box-sizing: border-box;
+}
+#settings-view [aria-pressed="true"] { background: var(--tile); border-color: var(--primary); }
+#settings-view [aria-pressed="true"]::before { background: currentColor; outline: 1px solid currentColor; outline-offset: 2px; }
+#settings-view button:disabled { color: var(--disabled-ink); background: var(--disabled-fill); border-style: dashed; }
+.settings-tools { display: grid; align-content: center; gap: 26px; padding-block: 8px; }
+.settings-tools .rest { width: 100%; }
+.settings-tools button { width: 100%; }
+@media (max-width: 900px) {
+  .setting-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .options { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.8rem), 1fr)); }
+}
+@media (max-width: 640px) {
+  #settings-view { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .settings-tools { border-top: 1px solid var(--line); padding-top: 24px; }
+}
+.session-controls { padding: 14px 0 0; gap: 10px 16px; }
+.session-controls [data-action="logout"] { margin-left: auto; }
+.gaze-status { min-height: 1.5em; margin-block: 8px; color: var(--muted); font-size: 1rem; }
+.help-text { margin: 0; line-height: 1.35; font-size: 1.08rem; }
+.help-text dt { font-weight: bold; }
+.help-text dd { margin: 0 0 .5em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#screen-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Fill a reserved strip inside the button. Only paint changes, so the next frame
+   hit-tests the same rectangle, including while the credit is frozen at an edge. */
+[data-gaze] { position: relative; }
+[data-gaze]::after {
+  content: ''; position: absolute; inset: auto 6px 4px; height: 6px; border-radius: 3px; pointer-events: none;
+  background: linear-gradient(to right, var(--primary) var(--progress, 0%), transparent var(--progress, 0%));
+}
+[data-gaze].selected { box-shadow: inset 0 0 0 3px var(--primary); }
+[data-gaze].at-edge { border-style: dashed; box-shadow: inset 0 0 0 2px var(--edge); }
+.tile:disabled { background: var(--disabled-fill); color: var(--disabled-ink); border-style: dashed; }
+
+@media (max-width: 740px) {
+  #setup-next { width: min(100%, 360px); padding: 16px; }
+  .choice-grid { grid-template-columns: minmax(0, 420px); gap: 32px; padding: 20px 14px; }
+  .tile { min-height: max(148px, 8rem); }
+  .session-controls [data-action="logout"] { margin-left: 0; }
+}
+
+/* Both camera headers occupy the same row. Switching diagnostics during a fixation
+   only exchanges the header contents. Targets scroll in their own pane below it. */
+body:is(.camera-live, .diagnosing) {
+  --diagnostic-height: clamp(120px, 19vh, 152px);
+  height: 100dvh; display: flex; flex-direction: column;
+}
+/* On systems with permanent scrollbars, even a newly wrapped status must not
+   subtract width from the calibrated field or move the button under a gaze. */
+:is(.camera-live, .diagnosing) #page-content { flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; scrollbar-width: thin; scrollbar-gutter: stable; }
+.camera-live .masthead, #diagnostics-bar {
+  flex: 0 0 var(--diagnostic-height); min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(165px, 21vw, 250px);
+  column-gap: 16px; padding: 5px var(--gutter);
+}
+.camera-live .masthead { align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+.camera-live .masthead-content { min-height: 0; overflow: auto; align-content: safe center; padding: 4px; }
+.camera-live.diagnosing .masthead { display: none; }
+.diagnosing:not(.camera-live) .masthead { display: none; }
+#diagnostics-bar {
+  order: -1; position: relative; z-index: 1;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--paper); border-bottom: 1px solid var(--divider);
+}
+.diagnostic-controls { min-height: 0; overflow: auto; align-content: safe center; padding: 4px; }
+.diagnostic-actions, #diagnostic-clip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.session-slot:has(#diagnostics-open:not([hidden])) .local { display: none; }
+/* Saving an early clip must not require scrolling the calibrated field. Anchor
+   the download just below the header, outside its normal layout footprint. */
+#clip-in-page { position: absolute; z-index: 1; top: 100%; right: var(--gutter); max-width: 91.5vw; }
+#clip-in-page #diagnostic-clip { background: var(--paper); padding: 4px; }
+.camera-live #clip-in-page { position: static; }
+.camera-live #clip-in-page:not(:has(#diagnostic-clip:not([hidden]))) { display: none; }
+.mode-switch, .diagnostic-actions button, #diagnostic-clip button, #save-clip {
+  font: inherit; font-weight: 600; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 6px; padding: .3em .6em;
+}
+.mode-switch {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 34px;
+  padding: 4px 9px; font-size: .9375rem; color: var(--muted);
+}
+.mode-switch::before {
+  content: ''; display: block; flex: 0 0 auto; width: 28px; height: 16px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: radial-gradient(circle at 7px 50%, var(--muted) 4px, transparent 4.5px), var(--paper);
+}
+.mode-switch[aria-checked="true"]::before {
+  border-color: var(--primary);
+  background: radial-gradient(circle at 21px 50%, var(--active-ink) 4px, transparent 4.5px), var(--primary);
+}
+.diagnostic-actions button:disabled { color: var(--disabled-ink); border-style: dashed; }
+#recorder-note { margin: .25em 0 0; color: var(--muted); }
+/* These readings wrap inside the existing fixed-height diagnostics row. A blink
+   may change a label, but it must never move a fixation or its activation area. */
+#tracking-readout { grid-area: 2 / 1; display: flex; gap: 0 1em; flex-wrap: wrap; margin: 0 5px .15em; font-size: .94rem; }
+#tracking-readout span { display: inline-block; }
+#diagnostic-clip { margin-block: .4em; }
+#save-clip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* The recording timer sits beside Stop. Give the inset its full height so the
+   face landmarks stay legible in the saved video at laptop size. */
+.face-inset { grid-area: 1 / 2 / 3 / 3; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); text-align: center; pointer-events: none; }
+.preview-slot { min-width: 0; min-height: 0; pointer-events: none; }
+body:not(.camera-live) #normal-preview-slot { display: none; }
+#face-guide { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; margin: 0; }
+#face-position { min-height: 1lh; margin: 0; font-size: .85rem; line-height: 1.12; text-align: center; font-weight: bold; }
+#face-preview { position: relative; min-height: 0; overflow: hidden; border-radius: 5px; background: #17231f; }
+/* Identical contain fitting and mirroring keep the camera-space points on the image
+   even when the preview slot is wider or taller than the sensor. */
+#face-preview video, #face-overlay {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: contain; transform: scaleX(-1); pointer-events: none;
+}
+/* A wide laptop can put the instruction beside the heading when the camera occupies
+   the top row. Below this width, or when the text wraps, the field starts on its own line. */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .camera-live #screen-title { float: left; margin-right: 20px; }
+  .camera-live :is(#setup, #dashboard) > .instruction { display: flow-root; min-height: 2.3rem; margin: 0 0 9px; padding: .35rem 0; }
+  .camera-live :is(.instrument, .surface) { clear: both; }
+}
+@media (min-width: 741px) and (max-height: 520px) {
+  body:is(.camera-live, .diagnosing) { --diagnostic-height: 96px; }
+  .camera-live main { margin-top: 4px; }
+}
+#clip-clock { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.target-cue:empty { display: none; }
+.target-cue:not(:empty) {
+  position: absolute; top: calc(50% + 10px); left: 50%; transform: translateX(-50%);
+  font-size: .85rem; line-height: 1.1; white-space: nowrap; padding: 1px 4px;
+  color: var(--paper); background: var(--ink); border-radius: 4px; pointer-events: none;
+}
+@media (max-width: 740px) {
+  body:is(.camera-live, .diagnosing) { --diagnostic-height: min(34dvh, 205px); }
+  .camera-live .masthead, #diagnostics-bar { grid-template-columns: minmax(0, 1fr) minmax(100px, 35%); gap: 4px; padding-inline: 6px; }
+  #tracking-readout { grid-column: 1 / -1; }
+  .face-inset { grid-row: 1; }
+  #face-position { min-height: 2lh; }
+}
+
+/* Before camera permission the diagnostics controls can share a single toolbar.
+   Let the toolbar wrap at large text sizes; no trained geometry exists at this stage. */
+.diagnosing:not(.camera-live) #diagnostics-bar {
+  display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+  min-height: 56px; padding: 6px var(--gutter);
+}
+.diagnosing:not(.camera-live) .diagnostic-controls { display: flex; align-items: center; flex: 1 1 auto; flex-wrap: wrap; gap: 4px 12px; padding: 0; overflow: visible; }
+.diagnosing:not(.camera-live) :is(#recorder-note, #tracking-readout) { margin: 0; }
+.diagnosing:not(.camera-live) .face-inset { display: none; }
+
+/* Calibration uses the browser viewport, including the space normally occupied by
+   the header. The two utility bands lie between the 10%, 50% and 90% target rows.
+   Text, recording messages and downloads scroll inside these bands, never the cross. */
+#calibration-layer {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  overflow: hidden; color: var(--ink); background: var(--page);
+}
+#calibration-layer::backdrop { background: var(--page); }
+.calibration-summary, .calibration-tools {
+  position: absolute; left: 18%; width: 64%; height: 20%;
+  min-height: 0; border-radius: 8px; background: var(--paper);
+}
+.calibration-summary { top: 20%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 28%); gap: 12px; padding: 6px; }
+.calibration-copy { min-height: 0; overflow: auto; padding: 2px 6px; }
+#calibration-progress { display: block; margin-top: 3px; }
+#calibration-instruction { margin: 4px 0; font-size: 1rem; color: var(--muted); }
+.calibration-tools { top: 60%; display: flex; align-items: flex-start; gap: 10px; padding: 6px; }
+.calibration-tools > button { flex: 0 1 auto; min-height: 44px; padding: .45em .65em; font-size: 1rem; }
+#calibration-diagnostics-slot { flex: 1; min-width: 0; min-height: 0; height: 100%; overflow: auto; }
+#calibration-layer #diagnostics-bar { display: block; padding: 0; border: 0; background: transparent; }
+#calibration-layer .diagnostic-controls { overflow: visible; padding: 0; }
+#calibration-layer :is(.face-inset, #tracking-readout) { display: none; }
+#calibration-layer .diagnostic-actions { gap: 5px; }
+#calibration-layer #point { position: absolute; }
+#calibration-layer .point-label {
+  top: 50%; left: calc(100% + 8px); right: auto; bottom: auto;
+  transform: translateY(-50%); background: var(--page);
+}
+#calibration-layer #point[data-horizontal="right"] .point-label { left: auto; right: calc(100% + 8px); }
+@media (max-width: 740px) {
+  .calibration-summary { left: 18%; width: 64%; gap: 4px; padding: 3px; }
+  .calibration-tools { flex-direction: column; }
+  .calibration-tools > button { flex: none; }
+  #calibration-diagnostics-slot { width: 100%; }
+}
+
+.diagnosing #calibration-layer #diagnostics-open { display: none; }

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- CameraSession creates this same-origin iframe on Start and removes it on Stop.
+     Its deferred script exposes window.webgazer before the iframe load event. The
+     parent then calls the tracker and regressor directly through contentWindow.
+     The iframe has no camera permission and needs no postMessage protocol. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The pinned Emscripten loader constructs JavaScript bindings as it loads WASM. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
+  <title>Local WebGazer runtime</title>
+  <script src="vendor/webgazer-3.5.3/webgazer.js" defer></script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,42 @@
+@mediapipe/face_mesh 0.4.1633559619 — Apache-2.0
+https://registry.npmjs.org/@mediapipe/face_mesh/-/face_mesh-0.4.1633559619.tgz
+
+@tensorflow-models/face-landmarks-detection 1.0.6 — Apache-2.0
+https://registry.npmjs.org/@tensorflow-models/face-landmarks-detection/-/face-landmarks-detection-1.0.6.tgz
+
+@tensorflow/tfjs-backend-cpu 4.22.0 — Apache-2.0
+https://registry.npmjs.org/@tensorflow/tfjs-backend-cpu/-/tfjs-backend-cpu-4.22.0.tgz
+
+@tensorflow/tfjs-backend-webgl 4.22.0 — Apache-2.0
+https://registry.npmjs.org/@tensorflow/tfjs-backend-webgl/-/tfjs-backend-webgl-4.22.0.tgz
+
+@tensorflow/tfjs-converter 4.22.0 — Apache-2.0
+https://registry.npmjs.org/@tensorflow/tfjs-converter/-/tfjs-converter-4.22.0.tgz
+
+@tensorflow/tfjs-core 4.22.0 — Apache-2.0
+https://registry.npmjs.org/@tensorflow/tfjs-core/-/tfjs-core-4.22.0.tgz
+
+@tensorflow/tfjs-data 4.22.0 — Apache-2.0
+https://registry.npmjs.org/@tensorflow/tfjs-data/-/tfjs-data-4.22.0.tgz
+
+@tensorflow/tfjs-layers 4.22.0 — Apache-2.0 AND MIT
+https://registry.npmjs.org/@tensorflow/tfjs-layers/-/tfjs-layers-4.22.0.tgz
+
+localforage 1.7.3 — Apache-2.0
+https://registry.npmjs.org/localforage/-/localforage-1.7.3.tgz
+localforage--LICENSE
+
+long 4.0.0 — Apache-2.0
+https://registry.npmjs.org/long/-/long-4.0.0.tgz
+long--LICENSE
+
+regression 2.0.1 — MIT
+https://registry.npmjs.org/regression/-/regression-2.0.1.tgz
+regression--LICENSE
+
+seedrandom 3.0.5 — MIT
+https://registry.npmjs.org/seedrandom/-/seedrandom-3.0.5.tgz
+
+webpack 5.105.2 — MIT
+https://registry.npmjs.org/webpack/-/webpack-5.105.2.tgz
+webpack--LICENSE

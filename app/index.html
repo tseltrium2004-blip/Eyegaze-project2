@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/icons.svg?v=01573642bc98#eye" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css?v=8888e1793d6c">
+  <script type="module" src="js/main.js?v=fe1fed6648b2"></script>
+  <title>Camera setup · Eye-Gaze Controlled Web Interface</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-content">
+      <div class="identity"><svg class="eye" aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#eye"/></svg>
+        <strong>Eye-Gaze Controlled Web Interface</strong>
+      </div>
+      <div class="session-slot">
+        <span class="local" id="local-label"><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#lock"/></svg>Local session</span>
+        <button type="button" id="diagnostics-open" class="mode-switch" role="switch" aria-checked="false">Diagnostics mode</button>
+      </div>
+      <div id="clip-in-page">
+        <div id="diagnostic-clip" hidden>
+          <a id="save-clip" download>Download recording</a>
+          <button type="button" id="discard-clip">Discard recording</button>
+        </div>
+      </div>
+    </div>
+    <div id="normal-preview-slot" class="preview-slot">
+      <figure id="face-guide" aria-label="Live face positioning guide" hidden>
+        <div id="face-preview"><canvas id="face-overlay" aria-hidden="true"></canvas></div>
+        <figcaption id="face-position">Centre your eyes in the square</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div id="page-content">
+  <main>
+    <h1 id="screen-title" tabindex="-1">Camera setup</h1>
+    <div id="setup">
+      <p class="instruction">
+        <span class="setup-camera-off">Start the camera to calibrate, or continue with a keyboard or mouse.</span>
+        <span class="setup-camera-on">Centre your eyes in the preview square and follow the crosses.</span>
+      </p>
+
+      <section class="instrument" aria-labelledby="field-title">
+        <header class="field-bar">
+          <h2><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#crosshair"/></svg><span id="field-title">Check your gaze</span></h2>
+          <span id="camera-state">Camera off</span>
+        </header>
+
+        <!-- The circles are passive. Open Home becomes available after the nine calibration points. -->
+        <div class="field-wrap">
+          <div id="field">
+            <span aria-hidden="true" class="corners"></span>
+            <div class="target left"><span class="disc" aria-hidden="true"><span class="target-cue"></span></span>Left</div>
+            <div class="target right"><span class="disc" aria-hidden="true"><span class="target-cue"></span></span>Right</div>
+
+          </div>
+
+          <div id="setup-next" hidden>
+            <button type="button" data-action="home" data-gaze class="tile"><i class="fixation" aria-hidden="true"></i>Open Home</button>
+            <span class="rest" data-rest>Look here to rest</span>
+          </div>
+        </div>
+
+        <!-- Native buttons support Enter and Space. main.js enables them as the camera changes state. -->
+        <div class="controls">
+          <button id="start" data-action="start" type="button"><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#camera"/></svg>Start camera</button>
+          <button id="calibrate" data-action="calibrate" type="button" disabled><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#frame"/></svg><span>Calibrate</span></button>
+          <button id="stop" data-action="stop" type="button" disabled><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#stop"/></svg>Stop camera</button>
+          <button id="continue" type="button" data-action="continue">Continue with keyboard or mouse</button>
+          <button type="button" data-action="logout"><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#logout"/></svg>Log out</button>
+          <span class="legend"><i aria-hidden="true"></i>Gaze marker</span>
+        </div>
+      </section>
+
+      <!-- Keep live text below every setup control so a wrapped instruction cannot move a button during dwell. -->
+      <div class="status" role="status" aria-live="polite" aria-atomic="true">
+        <strong id="status-title">Ready to start</strong>
+        <p><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#info"/></svg><span id="guidance">Allow camera access when Chrome asks. Video and calibration stay in this session.</span></p>
+      </div>
+    </div>
+
+    <!-- All screens share the same document and live camera owner. The resting regions contain no actions. -->
+    <div id="dashboard" hidden>
+      <p class="instruction" id="view-instruction"></p>
+      <section class="surface" aria-labelledby="screen-title">
+        <header class="surface-bar">
+          <span class="input-mode"><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#eye"/></svg><span class="mode-label"><span id="input-mode"></span></span></span>
+          <span class="dwell-readout">Dwell time <strong id="duration" role="meter" aria-label="Selected dwell time in seconds" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1.5" aria-valuetext="1.5 seconds">1.5 seconds</strong></span>
+        </header>
+
+        <div class="choice-grid" id="home-view" hidden>
+          <button type="button" class="tile" data-action="settings" data-gaze>
+            <svg class="destination-icon" aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#settings"/></svg>
+            <i class="fixation" aria-hidden="true"></i>Settings
+          </button>
+          <span class="rest" data-rest>Look here to rest</span>
+          <button type="button" class="tile" data-action="help" data-gaze>
+            <svg class="destination-icon" aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#help"/></svg>
+            <i class="fixation" aria-hidden="true"></i>Help
+          </button>
+        </div>
+
+        <div id="settings-view" hidden>
+          <div class="setting-rows">
+            <div class="setting-row" role="group" aria-labelledby="text-label">
+              <h2 id="text-label">Text size</h2>
+              <div class="options">
+                <button type="button" data-action="text-size" data-value="normal" aria-pressed="true" data-gaze>Normal</button>
+                <button type="button" data-action="text-size" data-value="large" aria-pressed="false" data-gaze>Large</button>
+                <button type="button" data-action="text-size" data-value="extra-large" aria-pressed="false" data-gaze>Extra Large</button>
+              </div>
+            </div>
+            <div class="setting-row" role="group" aria-labelledby="dwell-label" aria-describedby="duration">
+              <h2 id="dwell-label">Dwell time</h2>
+              <div class="options">
+                <button type="button" class="dwell-step" data-action="shorter" data-gaze><i class="fixation" aria-hidden="true"></i>Shorter</button>
+                <button type="button" class="dwell-step" data-action="longer" data-gaze><i class="fixation" aria-hidden="true"></i>Longer</button>
+              </div>
+            </div>
+            <div class="setting-row" role="group" aria-labelledby="contrast-label">
+              <h2 id="contrast-label">High contrast</h2>
+              <div class="options">
+                <button type="button" data-action="contrast" data-value="off" aria-pressed="true" data-gaze>Off</button>
+                <button type="button" data-action="contrast" data-value="on" aria-pressed="false" data-gaze>On</button>
+              </div>
+            </div>
+          </div>
+          <div class="settings-tools">
+            <span class="rest" data-rest>Look here to rest</span>
+            <button type="button" data-action="home" data-gaze>Home</button>
+            <button type="button" data-action="defaults" data-gaze>Restore defaults</button>
+          </div>
+        </div>
+
+        <div class="choice-grid" id="help-view" hidden>
+          <dl class="help-text">
+            <dt>Select</dt><dd>Look at rest briefly, then hold your gaze on a button until its strip fills.</dd>
+            <dt>Cancel</dt><dd>Look at rest to clear a partial selection. Its dashed border turns solid when the camera sees your gaze there.</dd>
+            <dt>Pause</dt><dd>Choose Pause gaze to keep the camera on. Look at rest, then Resume gaze to continue.</dd>
+          </dl>
+          <span class="rest" data-rest>Look here to rest</span>
+          <button type="button" class="tile" data-action="home" data-gaze><i class="fixation" aria-hidden="true"></i>Home</button>
+        </div>
+
+        <div class="choice-grid" id="paused-view" hidden>
+          <button type="button" class="tile" data-action="resume" data-gaze><i class="fixation" aria-hidden="true"></i>Resume gaze</button>
+          <span class="rest" data-rest>Look here to rest</span>
+        </div>
+      </section>
+
+      <nav class="session-controls controls" aria-label="Session controls">
+        <button type="button" data-action="pause" data-gaze><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#pause"/></svg>Pause gaze</button>
+        <button type="button" data-action="setup"><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#camera"/></svg>Camera setup</button>
+        <button type="button" data-action="calibrate" data-gaze>Recalibrate</button>
+        <button type="button" data-action="stop" data-gaze>Stop camera</button>
+        <button type="button" data-action="logout" data-gaze><svg aria-hidden="true"><use href="assets/icons.svg?v=01573642bc98#logout"/></svg>Log out</button>
+      </nav>
+      <p class="gaze-status" id="gaze-status"></p>
+    </div>
+
+    <div id="ended" hidden>
+      <p class="instruction">The camera is off and this session’s calibration has been cleared.</p>
+      <button type="button" class="primary" data-action="new-session">Start new session</button>
+    </div>
+    <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+    <noscript>Enable JavaScript in Chrome to set up the camera.</noscript>
+  </main>
+  </div>
+  <section id="diagnostics-bar" aria-label="Diagnostics recording" hidden>
+    <div class="diagnostic-controls">
+      <div class="diagnostic-actions">
+        <button type="button" id="diagnostics-close" class="mode-switch" role="switch" aria-checked="true">Diagnostics mode</button>
+        <button type="button" id="record-clip" hidden disabled>Record 30 seconds</button>
+        <button type="button" id="record-calibration" disabled>Record calibration</button>
+        <button type="button" id="stop-clip" hidden>Stop recording</button>
+        <span id="clip-clock" role="timer" aria-label="Recording time" hidden></span>
+      </div>
+      <p id="recorder-note" role="status"></p>
+      <div id="clip-in-bar"></div>
+    </div>
+    <div class="face-inset">
+      <div id="diagnostic-preview-slot" class="preview-slot"></div>
+    </div>
+    <p id="tracking-readout" aria-label="Tracking diagnostics" aria-live="off">
+      <span>Estimate <strong id="estimate-state">None</strong></span>
+      <span>Interaction <strong id="quality-state">Waiting</strong></span>
+      <span>Dwell <strong id="dwell-state">Off</strong></span>
+    </p>
+  </section>
+  <!-- On a calibrated dashboard that overflows, keep scroll controls outside its scrolling area. -->
+  <nav id="gaze-scroll" aria-label="Scroll page" hidden>
+    <button type="button" data-action="scroll-up" data-gaze>Scroll up</button>
+    <button type="button" data-action="scroll-down" data-gaze>Scroll down</button>
+  </nav>
+  <!-- A native modal makes the underlying screens inert and traps keyboard focus.
+       Its coordinates are viewport CSS pixels, independent of the setup pane's scroll. -->
+  <dialog id="calibration-layer" aria-labelledby="calibration-title" aria-describedby="calibration-instruction">
+    <section class="calibration-summary">
+      <div class="calibration-copy">
+        <h2 id="calibration-title">Calibrate gaze</h2>
+        <strong id="calibration-progress" role="status"></strong>
+        <p id="calibration-instruction">Look at the cross, confirm, then hold.</p>
+      </div>
+      <div id="calibration-preview-slot" class="preview-slot"></div>
+    </section>
+    <button id="point" data-action="confirm" type="button" hidden aria-describedby="calibration-instruction">
+      <span class="point-label"></span>
+    </button>
+    <div class="calibration-tools">
+      <button type="button" class="primary" data-action="cancel-calibration">Cancel calibration</button>
+      <div id="calibration-diagnostics-slot"><div id="calibration-download-slot"></div></div>
+    </div>
+  </dialog>
+  <!-- A page-level marker shares the viewport coordinate system used for calibration. -->
+  <div id="marker" aria-hidden="true" hidden></div>
+</body>
+</html>

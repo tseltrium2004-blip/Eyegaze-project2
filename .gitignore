@@ -1,0 +1,7 @@
+# Assessment report (kept out of the public repo)
+report/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
