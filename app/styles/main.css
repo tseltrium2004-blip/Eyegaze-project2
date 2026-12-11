@@ -496,3 +496,76 @@ body:not(.camera-live) #normal-preview-slot { display: none; }
 }
 
 .diagnosing #calibration-layer #diagnostics-open { display: none; }
+
+/* ------------------------------------------------------------------------
+   Ocean theme (standard contrast only).
+   Paint-only changes: colours, gradients and shadows. No size, border width,
+   padding or position changes, so calibrated targets never move. Every rule
+   is scoped to :root:not([data-contrast="on"]) so High contrast is untouched.
+   ------------------------------------------------------------------------ */
+:root:not([data-contrast="on"]) {
+  --page: #eefaff;
+  --primary: #0369a1;          /* deep sky blue, 5.9:1 with white text */
+  --focus: #a21caf;            /* magenta: stands out from every blue/teal and the orange gaze marker */
+  --field: #f0f9ff;
+  --grid-dot: #bae6fd;
+  --corner: #0891b2;
+  --divider: #c7e3ee;
+  --hit: #bae6fd;
+  --point-ring: #e0f2fe;
+  --tile: #e0f2fe;
+  --tile-alt: #ecfeff;
+  background:
+    radial-gradient(circle at 0% 0%, #dbeafe 0, transparent 45%),
+    radial-gradient(circle at 100% 0%, #cffafe 0, transparent 40%),
+    radial-gradient(circle at 100% 100%, #ccfbf1 0, transparent 45%),
+    #eefaff;
+  background-attachment: fixed;
+}
+
+/* Header: navy → blue → teal band with white text. */
+:root:not([data-contrast="on"]) .masthead {
+  background: linear-gradient(100deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+  border-bottom-color: transparent;
+}
+:root:not([data-contrast="on"]) :is(.identity, .local) { color: #fff; }
+:root:not([data-contrast="on"]) .eye { color: #fff; background: rgb(255 255 255 / 22%); }
+
+/* Page heading in a blue-to-teal gradient. */
+:root:not([data-contrast="on"]) h1 {
+  background: linear-gradient(90deg, #1e40af, #0f766e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Cards get a cyan top stripe (inset shadow, so no layout change). */
+:root:not([data-contrast="on"]) :is(.instrument, .surface) {
+  box-shadow: inset 0 4px 0 #0891b2, 0 8px 22px rgb(3 105 161 / 12%);
+}
+:root:not([data-contrast="on"]) :is(.field-bar, .surface-bar) {
+  background: linear-gradient(90deg, #e0f2fe, #ccfbf1); border-radius: 12px 12px 0 0;
+}
+
+/* Main actions: Start camera teal, Calibrate deep blue, Continue blue-cyan gradient. */
+:root:not([data-contrast="on"]) #start { --primary: #0f766e; }
+:root:not([data-contrast="on"]) #calibrate { --primary: #1e40af; }
+:root:not([data-contrast="on"]) .primary {
+  background: linear-gradient(100deg, #0369a1, #0e7490); color: #fff; border-color: #075985;
+}
+
+/* Check-your-gaze targets: Left aqua, Right blue. Hit state still uses --hit. */
+:root:not([data-contrast="on"]) .left  { --disc: #cffafe; --ring: #0e7490; }
+:root:not([data-contrast="on"]) .right { --disc: #dbeafe; --ring: #1d4ed8; }
+
+/* One shade per destination tile. Disabled tiles keep their own grey. */
+:root:not([data-contrast="on"]) .tile[data-action="home"]     { --tile: #e0f2fe; --tile-line: #0284c7; }
+:root:not([data-contrast="on"]) .tile[data-action="settings"] { --tile: #dbeafe; --tile-line: #1d4ed8; }
+:root:not([data-contrast="on"]) .tile[data-action="help"]     { --tile-alt: #ccfbf1; --tile-line: #0f766e; }
+:root:not([data-contrast="on"]) .tile[data-action="resume"]   { --tile: #cffafe; --tile-line: #0e7490; }
+:root:not([data-contrast="on"]) .tile[data-action="settings"] .destination-icon { color: #1d4ed8; }
+:root:not([data-contrast="on"]) .tile[data-action="help"] .destination-icon     { color: #0f766e; }
+
+/* Rest areas: pale sand, so the "look here to cancel" spot stands apart from the water. */
+:root:not([data-contrast="on"]) .rest { background: #fdf6e3; --rest-line: #a16207; --rest-dot: #ca8a04; }
+
+/* Settings: selected choices pick up the blue tint. */
+:root:not([data-contrast="on"]) #settings-view [aria-pressed="true"] { background: #dbeafe; }
